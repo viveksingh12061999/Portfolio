@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivek Singh | Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles-dark.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#home" class="brand">VS</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO + ABOUT (about slides up over the hero) ============ -->
+  <div class="intro-stack">
+  <section id="home" class="hero screen">
+    <div class="hero-inner">
+      <div class="hero-photo">
+        <!-- Replace images/profile.jpg with your own photo -->
+        <img src="../images/profile.jpg" alt="Portrait of Vivek Singh"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'photo-fallback',textContent:'VS'}))" />
+      </div>
+      <div class="hero-text">
+        <h1>Vivek<br />Singh</h1>
+        <p class="eyebrow">Data Analyst</p>
+        <p class="tagline">Turning data into something useful.</p>
+        <p class="stack">Power BI <span>|</span> SQL <span>|</span> Excel <span>|</span> Python</p>
+        <a href="#portfolio" class="btn btn-solid">Explore my work <span class="arrow-down">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about screen">
+    <div class="narrow">
+      <h2 class="hello">Hi, I'm Vivek Singh</h2>
+      <p>I like making sense of things. Data just happens to be one of the best ways to do it.</p>
+      <p>My journey into data analytics started from [your background — e.g. the business side], working with [processes, reports and day-to-day problems you dealt with].</p>
+      <p>Over time, I became increasingly interested in what sits behind those numbers. What drives performance? Where are processes falling short? Which patterns are easy to miss? And most importantly, how can data help someone make a better decision?</p>
+      <p>That curiosity led me into learning advanced Excel, Power BI, SQL, and Python, where I now build dashboards, analyze datasets, automate reporting, and turn complex information into something people can actually use.</p>
+      <p>I believe the best analytical work isn't the most complicated - it's the work that makes a hard question easier to answer. I'm building my career around one idea: <a href="#portfolio" class="hl">turning data into something useful.</a></p>
+      <a href="#contact" class="btn btn-outline">Let's work together <span class="arrow">&#10230;</span></a>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ WHAT I DO ============ -->
+  <section id="services" class="services net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="dz-inner">
+      <div class="dz-head">
+        <p class="eyebrow-neon">Services</p>
+        <h2 class="mono-title">What I Do</h2>
+      </div>
+      <ul class="service-grid">
+        <li class="service-card">
+          <span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+          <h3>Data Analysis &amp; Business Intelligence</h3>
+          <p>Explore, clean, and interpret raw datasets to identify trends, define KPIs, and turn business questions into clear, data-driven recommendations.</p>
+        </li>
+        <li class="service-card">
+          <span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+          <h3>Dashboard Development</h3>
+          <p>Build interactive, visually intuitive dashboards in Power BI and Excel that let users monitor KPIs, explore trends, and make informed decisions at a glance.</p>
+        </li>
+        <li class="service-card">
+          <span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
+          <h3>Data Cleaning &amp; Transformation</h3>
+          <p>Structure and prepare inconsistent or raw data using Power Query, SQL, and Python - turning messy datasets into a reliable foundation for analysis and reporting.</p>
+        </li>
+        <li class="service-card">
+          <span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3>Automation &amp; Process Efficiency</h3>
+          <p>Develop advanced Excel solutions and scripted workflows using formulas, Power Query, VBA, SQL, and Python that cut repetitive work and streamline reporting.</p>
+        </li>
+      </ul>
+
+      <div class="resume-banner">
+        <span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+        <div class="rb-text">
+          <p class="kicker">Resume</p>
+          <h3>My Resume</h3>
+          <p>Download my latest resume for a summary of my experience and technical background.</p>
+        </div>
+        <!-- Put your resume at files/resume.pdf -->
+        <a href="files/resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">View resume <span class="arrow">&#10230;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK EXPERIENCE ============ -->
+  <!-- Duplicate a <li class="xp"> to add a role. Newest first. -->
+  <section id="experience" class="experience net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="dz-head"><p class="eyebrow-neon">Career</p><h2 class="mono-title">Work Experience</h2></div>
+    <ol class="timeline">
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></span>
+        <div class="xp-card">
+          <h3>Job Title One</h3>
+          <p class="xp-meta">Company Name | Mon 2025 – Present | Remote</p>
+          <p>Describe what you did and the impact it had: the tools you used, the problems you solved, and a number that shows the result.</p>
+        </div>
+      </li>
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></span>
+        <div class="xp-card">
+          <h3>Job Title Two</h3>
+          <p class="xp-meta">Company Name | Mon 2024 – Mon 2025</p>
+          <p>Built [what you built] using [tools], delivering [measurable outcome] for [team or users].</p>
+        </div>
+      </li>
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></span>
+        <div class="xp-card">
+          <h3>Job Title Three</h3>
+          <p class="xp-meta">Organization | Mon 2022 – Mon 2024</p>
+          <p>Led [a process] from data collection and validation to analysis and visualization.</p>
+        </div>
+      </li>
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></span>
+        <div class="xp-card">
+          <h3>Job Title Four</h3>
+          <p class="xp-meta">Organization | Mon 2021 – Mon 2022</p>
+          <p>One line on your responsibilities and a result, e.g. "Improved X for 75+ people."</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <!-- Duplicate a <li class="xp"> to add a qualification. Newest first. -->
+  <section id="education" class="education net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="dz-head"><p class="eyebrow-neon">Learning</p><h2 class="mono-title">Education</h2></div>
+    <ol class="timeline">
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+        <div class="xp-card">
+          <h3>Degree Name, Major</h3>
+          <p class="xp-meta">University Name | Year – Year</p>
+          <p>Concentration, relevant coursework, or a thesis/capstone in one line.</p>
+        </div>
+      </li>
+      <li class="xp">
+        <span class="xp-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+        <div class="xp-card">
+          <h3>Degree Name, Major</h3>
+          <p class="xp-meta">University Name | Year – Year</p>
+          <p>Honours, GPA, or achievements, e.g. "Graduated with distinction."</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section id="portfolio" class="portfolio net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="wrap center">
+      <div class="dz-head">
+        <p class="eyebrow-neon">Portfolio</p>
+        <h2 class="mono-title">Featured Projects</h2>
+        <p class="intro">A selection of my work. Filter by category.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="ml">Machine Learning</button>
+        <button class="pill" data-filter="viz">Data Visualization</button>
+        <button class="pill" data-filter="genai">Generative AI &amp; NLP</button>
+      </div>
+    </div>
+
+    <div class="projects">
+      <!-- Duplicate an <article> to add a project. data-category: ml, viz, genai (space-separated). Replace the image src and the link href. -->
+      <article class="project" data-category="viz">
+        <div class="project-img"><img src="../images/project-1.png" alt="Project 1 dashboard screenshot" onerror="this.parentNode.classList.add('ph')" /></div>
+        <div class="project-body">
+          <h3>Project One Dashboard</h3>
+          <p>A comprehensive analysis of [dataset] from [years], using [source] data to examine trends, segment-level movements, key drivers, and the relationships that matter most to the business question.</p>
+          <a href="#" class="btn btn-outline">View project <span class="arrow">&#10230;</span></a>
+        </div>
+      </article>
+
+      <article class="project" data-category="viz ml">
+        <div class="project-img"><img src="../images/project-2.png" alt="Project 2 dashboard screenshot" onerror="this.parentNode.classList.add('ph')" /></div>
+        <div class="project-body">
+          <h3>Project Two Dashboard - Power BI</h3>
+          <p>A Power BI build of [describe the dataset and scope]. This full-year performance analysis, with prior-year comparison, covers [key segments, number of accounts, regions, etc.].</p>
+          <a href="#" class="btn btn-outline">View project <span class="arrow">&#10230;</span></a>
+        </div>
+      </article>
+
+      <article class="project" data-category="viz">
+        <div class="project-img"><img src="../images/project-3.png" alt="Project 3 dashboard screenshot" onerror="this.parentNode.classList.add('ph')" /></div>
+        <div class="project-body">
+          <h3>Project Three Dashboard - Excel</h3>
+          <p>An Excel-based analysis of [topic], with comparisons where relevant, across [categories or lines of business].</p>
+          <a href="#" class="btn btn-outline">View project <span class="arrow">&#10230;</span></a>
+        </div>
+      </article>
+
+      <article class="project" data-category="genai">
+        <div class="project-img"><img src="../images/project-4.png" alt="Project 4 dashboard screenshot" onerror="this.parentNode.classList.add('ph')" /></div>
+        <div class="project-body">
+          <h3>Project Four Dashboard</h3>
+          <p>An executive-level Power BI dashboard tracking [what it tracks], integrating progress, budget utilization, risk, timelines, and performance into an interactive portfolio view.</p>
+          <a href="#" class="btn btn-outline">View project <span class="arrow">&#10230;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ TECHNICAL ARSENAL ============ -->
+  <!-- Edit the chips: each <li> is one skill. -->
+  <section id="skills" class="arsenal net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="arsenal-inner">
+      <div class="dz-head">
+        <p class="eyebrow-neon">Skills</p>
+        <h2 class="mono-title">Technical Arsenal</h2>
+        <p class="intro">A collection of the tools and technologies I use to turn data into value.</p>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-group">
+          <h3>Programming &amp; Databases</h3>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>MySQL</li><li>SQLite</li><li>Pandas</li><li>NumPy</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data Visualization &amp; BI</h3>
+          <ul class="chips"><li>Power BI</li><li>Excel Dashboards</li><li>DAX</li><li>Matplotlib</li><li>Seaborn</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data Prep &amp; Automation</h3>
+          <ul class="chips"><li>Power Query</li><li>VBA</li><li>Advanced Excel</li><li>ETL</li><li>Data Modeling</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning &amp; AI</h3>
+          <ul class="chips"><li>Scikit-learn</li><li>Regression</li><li>Classification</li><li>NLP</li><li>LLMs</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Core Skills</h3>
+          <ul class="chips"><li>Data Cleaning</li><li>EDA</li><li>KPI Design</li><li>Statistical Analysis</li><li>A/B Testing</li><li>Data Storytelling</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Certifications</h3>
+          <ul class="chips"><li>Certification One</li><li>Certification Two</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section id="certifications" class="certs net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="dz-inner">
+      <div class="dz-head">
+        <p class="eyebrow-neon">Credentials</p>
+        <h2 class="mono-title">Certifications</h2>
+      </div>
+      <ul class="cert-list">
+        <li>
+          <div class="cert-img"><img src="../images/cert-1.png" alt="Certificate 1" onerror="this.parentNode.classList.add('ph')" /></div>
+          <p>Certificate Name 1 | Issuer</p>
+        </li>
+        <li>
+          <div class="cert-img"><img src="../images/cert-2.png" alt="Certificate 2" onerror="this.parentNode.classList.add('ph')" /></div>
+          <p>Certificate Name 2 | Issuer</p>
+        </li>
+        <li>
+          <div class="cert-img"><img src="../images/cert-3.png" alt="Certificate 3" onerror="this.parentNode.classList.add('ph')" /></div>
+          <p>Certificate Name 3 | Issuer</p>
+        </li>
+        <li>
+          <div class="cert-img"><img src="../images/cert-4.png" alt="Certificate 4" onerror="this.parentNode.classList.add('ph')" /></div>
+          <p>Certificate Name 4 | Issuer</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section id="toolkit" class="toolkit net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="dz-inner">
+      <div class="dz-head">
+        <p class="eyebrow-neon">The Toolkit</p>
+        <h2 class="mono-title">Tools I use to make sense of things</h2>
+      </div>
+      <ul class="tools">
+        <li>
+          <svg viewBox="0 0 48 48" class="ico"><rect x="14" y="8" width="28" height="32" rx="3" fill="#21a366"/><rect x="14" y="8" width="14" height="16" fill="#33c481"/><rect x="28" y="24" width="14" height="16" fill="#107c41"/><rect x="6" y="16" width="20" height="20" rx="3" fill="#185c37"/><path d="M11 21l4 5-4 5h3l2.5-3.3L19 31h3l-4-5 4-5h-3l-2.5 3.3L14 21z" fill="#fff"/></svg>
+          <span>Excel</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" class="ico vba"><rect width="48" height="48" rx="4" fill="#fff"/><text x="24" y="22" text-anchor="middle" font-size="7" font-family="Georgia" fill="#333">Microsoft</text><text x="24" y="31" text-anchor="middle" font-size="7" font-weight="700" font-family="Georgia" fill="#5a2d82">Visual Basic</text><text x="24" y="38" text-anchor="middle" font-size="5" font-family="Arial" fill="#666">for Applications</text></svg>
+          <span>VBA</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 36" class="ico wide"><rect width="64" height="36" fill="#1e8c45"/><rect x="6" y="9" width="16" height="18" rx="2" fill="#fff"/><path d="M10 13l3 5-3 5h2.5l1.8-3 1.8 3H19l-3-5 3-5h-2.5l-1.8 3-1.8-3z" fill="#1e8c45"/><text x="26" y="17" font-size="7" font-family="Arial" fill="#fff">Power</text><text x="26" y="26" font-size="7" font-family="Arial" fill="#fff">Query</text></svg>
+          <span>Power Query</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" class="ico"><rect x="26" y="6" width="10" height="36" rx="2" fill="#e8b10f"/><rect x="18" y="16" width="10" height="26" rx="2" fill="#f2c811"/><rect x="10" y="26" width="10" height="16" rx="2" fill="#f7da5a"/></svg>
+          <span>Power BI</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" class="ico big"><path d="M23.6 4c-9.8 0-9.2 4.3-9.2 4.3v4.4h9.4V14H10.6S4 13.3 4 23.3s5.8 9.6 5.8 9.6h3.4v-4.6s-.2-5.8 5.7-5.8h9.7s5.5.1 5.5-5.3V8.9S34.9 4 23.6 4zm-5.4 3.1a1.7 1.7 0 110 3.4 1.7 1.7 0 010-3.4z" fill="#3776ab"/><path d="M24.4 44c9.8 0 9.2-4.3 9.2-4.3v-4.4h-9.4V34h13.2S44 34.7 44 24.7s-5.8-9.6-5.8-9.6h-3.4v4.6s.2 5.8-5.7 5.8h-9.7s-5.5-.1-5.5 5.3v8.3S13.1 44 24.4 44zm5.4-3.1a1.7 1.7 0 110-3.4 1.7 1.7 0 010 3.4z" fill="#ffd43b"/></svg>
+          <span>Python</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 36" class="ico wide"><text x="2" y="26" font-size="15" font-family="Arial" fill="#00758f">My</text><text x="25" y="26" font-size="15" font-family="Arial" fill="#f29111">SQL</text><path d="M44 8c6 0 10 4 12 9-3-2-5-2-7-1 2 1 3 3 3 5-2-2-5-3-8-3" stroke="#00758f" stroke-width="1.3" fill="none"/></svg>
+          <span>MySQL</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 36" class="ico wide"><path d="M6 6h14l-4 24H4z" fill="#0f80cc"/><path d="M8 8h10l-3 18H6z" fill="#97d9f6"/><text x="20" y="25" font-size="13" font-family="Georgia" fill="#044a64">SQLite</text></svg>
+          <span>SQLite</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact net screen">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="eyebrow-neon">Get in touch</p>
+        <h2>Let's make something <span class="grad">useful.</span></h2>
+        <p class="lead">Have a dataset, dashboard, or business question that needs a clearer answer?</p>
+        <ul class="offer">
+          <li>Data analysis and reporting</li>
+          <li>Power BI and Excel dashboards</li>
+          <li>Cleaning, automation, and SQL</li>
+        </ul>
+      </div>
+      <div class="contact-right">
+        <div class="info">
+          <h4><span class="ci">@</span>Email</h4>
+          <a href="mailto:you@example.com">you@example.com</a>
+        </div>
+        <div class="info">
+          <h4><span class="ci">in</span>LinkedIn</h4>
+          <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">www.linkedin.com/in/your-handle</a>
+        </div>
+        <div class="info">
+          <h4><span class="ci">&#9742;</span>Contact number</h4>
+          <a href="tel:+910000000000">+91 00000 00000</a>
+        </div>
+        <div class="info">
+          <h4><span class="ci">&#8962;</span>Based in</h4>
+          <p>Your City, Country</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+    </footer>
+  </section>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // fade-in on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    // project filters
+    const pills = document.querySelectorAll('.pill');
+    pills.forEach(btn => btn.addEventListener('click', () => {
+      pills.forEach(b => b.classList.toggle('active', b === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project').forEach(p => {
+        const show = f === 'all' || p.dataset.category.split(' ').includes(f);
+        p.classList.toggle('hidden', !show);
+      });
+    }));
+
+    // animated network background
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.net-canvas').forEach(cv => {
+      const ctx = cv.getContext('2d');
+      let W, H, pts = [], visible = false;
+      const mouse = { x: -999, y: -999 };
+      function size() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = cv.offsetWidth; H = cv.offsetHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(W * H / 14000);
+        pts = Array.from({ length: n }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+          r: Math.random() * 1.6 + .8, c: Math.random() < .35 ? '#38bdf8' : '#a5b4fc'
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const D = 140;
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          if (!reduce) {
+            a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > W) a.vx *= -1;
+            if (a.y < 0 || a.y > H) a.vy *= -1;
+          }
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < D) {
+              ctx.strokeStyle = `rgba(165,180,252,${(1 - d / D) * .35})`;
+              ctx.lineWidth = .7;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (dm < 180) {
+            ctx.strokeStyle = `rgba(56,189,248,${(1 - dm / 180) * .5})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+          ctx.fillStyle = a.c;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+        }
+        if (visible && !reduce) requestAnimationFrame(draw);
+      }
+      const sec = cv.parentElement;
+      sec.addEventListener('mousemove', e => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+      sec.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+      new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) draw(); }).observe(sec);
+      new ResizeObserver(() => { size(); draw(); }).observe(sec);
+    });
+
+    // staggered chips
+    document.querySelectorAll('.chips').forEach(ul =>
+      [...ul.children].forEach((li, i) => li.style.transitionDelay = (i * 45) + 'ms'));
+
+    document.querySelectorAll('.reveal, .service-list li, .project, .cert-list li, .tools li, .xp, .service-card, .resume-banner, .dz-head, .section-title, .hello, .portfolio .intro, .arsenal .intro, .filters, .resume-card, .skill-group, .chips li, .contact-left, .info')
+      .forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+    // mobile menu
+    const navToggle = document.querySelector('.nav-toggle');
+    const header = document.querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const open = header.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => {
+      header.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // active nav link
+    const links = [...document.querySelectorAll('#nav-links a')];
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
+
+    // scroll effects: hero shrinks under the about sheet; timelines fill and light up
+    const hero = document.querySelector('.hero');
+    const heroInner = hero.querySelector('.hero-inner');
+    const timelines = document.querySelectorAll('.timeline');
+    let ticking = false;
+    function onScroll() {
+      ticking = false;
+      const vh = innerHeight;
+      const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1);
+      if (!reduce) {
+        heroInner.style.transform = `translateY(${-50 * p}px) scale(${1 - .1 * p})`;
+        heroInner.style.opacity = 1 - .75 * p;
+      }
+      hero.style.setProperty('--shade', (p * .55).toFixed(3));
+
+      timelines.forEach(tl => {
+        const r = tl.getBoundingClientRect();
+        const mark = vh * .6;
+        tl.style.setProperty('--fill', Math.min(Math.max((mark - r.top) / r.height, 0), 1).toFixed(3));
+        let best = null, bd = Infinity;
+        const items = tl.querySelectorAll('.xp');
+        items.forEach(li => {
+          const b = li.getBoundingClientRect();
+          li.classList.toggle('passed', b.top + 20 < mark);
+          const d = Math.abs(b.top + b.height / 2 - vh / 2);
+          if (d < bd) { bd = d; best = li; }
+        });
+        const inView = r.top < vh * .8 && r.bottom > vh * .2;
+        items.forEach(li => li.classList.toggle('current', inView && li === best));
+      });
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  </script>
+</body>
+</html>

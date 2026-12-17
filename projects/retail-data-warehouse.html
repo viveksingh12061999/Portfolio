@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Data Warehouse &amp; BI | Vivek Singh</title>
+  <meta name="description" content="An enterprise-style retail data warehouse that simulates a real retail business. Sales come from a store-till (POS) REST API, customers from a CRM and prod" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case">
+
+  <header class="nav">
+    <nav>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Retail Data Warehouse &amp; BI</p>
+    <p class="case-tag">Data warehousing &amp; BI</p>
+    <h1>Retail Data Warehouse: one reliable source for every retail KPI</h1>
+    <p class="lede">An enterprise-style retail data warehouse that simulates a real retail business. Sales come from a store-till (POS) REST API, customers from a CRM and products from an ERP. A scheduled ETL pipeline validates, stages and loads them into a star schema in PostgreSQL, and Power BI reads only the reporting layer.</p>
+
+    <section class="panel facts">
+      <div class="fact-result">
+        <span class="label">Result</span>
+        <p><b>3</b> source systems combined into one star schema, refreshed on a schedule</p>
+      </div>
+      <div class="fact-grid">
+        <div><span class="label">Built for</span><p>Retail teams that need sales, customer and product data in one place, and analysts who need it to be trustworthy.</p></div>
+        <div><span class="label">Role</span><p>Sole developer: API, database design, ETL pipeline, scheduler and reporting views.</p></div>
+        <div><span class="label">When</span><p>Jun 2026 – Sep 2026</p></div>
+      </div>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-solid" href="https://github.com/viveksingh12061999/dataware-house" target="_blank" rel="noopener">Code on GitHub <span class="arrow">&#8599;</span></a>
+      <a class="btn btn-outline" href="../index.html#projects">All projects <span class="arrow">&#10230;</span></a>
+    </div>
+
+    <section class="panel flow">
+      <h2>How a sale moves into the warehouse</h2>
+      <p class="loop">&#8634; rejected rows are saved with a rejection_reason</p>
+      <div class="flow-row r1"><div class="node auto"><span class="k">STEP</span><strong>POS API</strong><span class="d">FastAPI sales endpoint, pulled from the last watermark</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>CRM + ERP</strong><span class="d">customer and product Excel files</span></div><span class="arr" aria-hidden="true"></span><div class="node gate"><span class="k">CHECK</span><strong>Data contract</strong><span class="d">nulls, duplicates, dates, quantities, price checks</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Staging</strong><span class="d">stg_sales, stg_customers, stg_products</span></div></div>
+      <div class="turn" aria-hidden="true"></div>
+      <div class="flow-row r2"><div class="node auto"><span class="k">STEP</span><strong>Dimensions</strong><span class="d">customer, product, region and date</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>fact_sales</strong><span class="d">surrogate keys, revenue and profit</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Reporting views</strong><span class="d">5 SQL views over the warehouse</span></div><span class="arr" aria-hidden="true"></span><div class="node out"><span class="k">OUTPUT</span><strong>Power BI</strong><span class="d">reads the reporting schema only</span></div></div>
+      <div class="flow-foot">
+        <ul class="legend"><li><i class="sw auto"></i>Pipeline step</li><li><i class="sw gate"></i>Quality gate</li><li><i class="sw out"></i>Output</li></ul>
+        <ul class="flow-notes"><li>One PostgreSQL instance, four schemas</li><li>Incremental, safe-to-re-run loads</li><li>Runs on a schedule or in Docker</li></ul>
+      </div>
+    </section>
+
+    
+    <section class="panel"><h2>How it works</h2><ol class="steps"><li><b>Extract</b> pulls new sales from the POS API from the last watermark forward, plus CRM customers and ERP products.</li><li><b>Quality</b> checks every row against the source data contract and splits it into validated and rejected sets.</li><li><b>Stage</b> loads clean rows into the staging schema.</li><li><b>Load</b> fills the customer, product, region and date dimensions, then the transform adds surrogate keys, revenue and profit.</li><li><b>fact_sales</b> is loaded incrementally, and five reporting views summarise monthly sales, categories, top customers, payment methods and regions.</li><li>A <b>scheduler</b> re-runs the whole pipeline on an interval, and Docker Compose runs Postgres, the API and the ETL together.</li></ol></section>
+    <section class="panel"><h2>Data</h2><p>Generated data that follows a written source data contract: sales from a PostgreSQL-backed POS API, and customer and product master data from Excel files. Every field has a rule, for example revenue must equal quantity × price − discount within 0.01.</p></section>
+    <section class="panel problems"><h2>Problems found and decisions made</h2><h3>Re-running the pipeline could duplicate sales</h3><p>A load watermark records how far sales have been loaded, so each run only extracts new sales and the pipeline is safe to re-run.</p><h3>Bad source rows were hard to trace</h3><p>The quality step keeps rejected rows in their own folder with a rejection_reason column instead of dropping them.</p><h3>Different systems owned different tables</h3><p>One Postgres instance holds four schemas: pos is owned by the API and managed by Alembic; staging, warehouse and reporting are owned by the ETL and managed by plain SQL DDL.</p><h3>Dashboards broke when warehouse tables changed</h3><p>Power BI reads only the reporting schema, which is pure SQL views. The warehouse can change without breaking reports.</p></section>
+
+    <div class="two">
+      <section class="panel"><h2>Testing and reliability</h2><ul class="dots"><li>Unit tests for data-quality rules and utilities</li><li>API tests for the POS sales endpoint</li><li>Alembic migrations for the POS schema</li><li>Run logs written to logs/etl.log</li></ul></section>
+      <section class="panel"><h2>Results</h2><ul class="dots"><li>Star schema: fact_sales with 4 dimensions</li><li>5 reporting views ready for Power BI</li><li>Pipeline runs end to end with one command, locally or in Docker</li><li>Written blueprint, ETL flow and data contract documentation</li></ul></section>
+    </div>
+
+    <section class="panel"><h2>Limits and next steps</h2><ul class="dots"><li>Alembic for the POS schema is not yet wired into Docker Compose</li><li>Next: GitHub Actions CI, monitoring and published Power BI dashboards</li></ul></section>
+    <section class="panel"><h2>Stack</h2><ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>pandas</li><li>OpenPyXL</li><li>SQL</li><li>Docker</li><li>pytest</li><li>Power BI</li></ul></section>
+
+    <div class="next">
+      <span class="label">More projects</span>
+      <div class="next-links"><a class="btn btn-outline" href="grubpac-delivery-analytics.html">GrubPac Delivery Analytics <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="ecommerce-sales-intelligence.html">E-commerce Sales Intelligence <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-intelligence-platform.html">Retail Intelligence Platform <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="leadiq.html">LeadIQ <span class="arrow">&#10230;</span></a></div>
+    </div>
+  </main>
+
+  <footer class="case-footer">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivek-singh-12061999" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:connect.singhvivek@gmail.com">Email</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.panel, .case-actions, .next, .two').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  </script>
+</body>
+</html>

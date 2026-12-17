@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Intelligence Platform | Vivek Singh</title>
+  <meta name="description" content="An end-to-end retail data engineering and analytics project built on an Azure-inspired Bronze / Silver / Gold lakehouse, run entirely on a laptop with free" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case">
+
+  <header class="nav">
+    <nav>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Retail Intelligence Platform</p>
+    <p class="case-tag">Lakehouse &amp; machine learning</p>
+    <h1>Retail Intelligence Platform: a medallion lakehouse with churn prediction</h1>
+    <p class="lede">An end-to-end retail data engineering and analytics project built on an Azure-inspired Bronze / Silver / Gold lakehouse, run entirely on a laptop with free, open-source tools. It answers which products, regions and months drive revenue, and which customers are likely to stop buying.</p>
+
+    <section class="panel facts">
+      <div class="fact-result">
+        <span class="label">Result</span>
+        <p><b>0.94</b> ROC-AUC on the churn model, with every raw row accounted for</p>
+      </div>
+      <div class="fact-grid">
+        <div><span class="label">Built for</span><p>A retail business that needs revenue reporting and an early warning list of customers at risk of leaving.</p></div>
+        <div><span class="label">Role</span><p>Sole developer: data generation, PySpark ETL, SQL layer, churn model and Power BI guide.</p></div>
+        <div><span class="label">When</span><p>Dec 2026</p></div>
+      </div>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-solid" href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">Code on GitHub <span class="arrow">&#8599;</span></a>
+      <a class="btn btn-outline" href="../index.html#projects">All projects <span class="arrow">&#10230;</span></a>
+    </div>
+
+    <section class="panel flow">
+      <h2>How data moves through the lakehouse</h2>
+      <p class="loop">&#8634; rejected rows → data/quarantine/ with the reason</p>
+      <div class="flow-row r1"><div class="node auto"><span class="k">STEP</span><strong>Source systems</strong><span class="d">customers, products and transactions, with 58 bad rows injected</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Bronze</strong><span class="d">raw → Parquet, plus ingest time and source file</span></div><span class="arr" aria-hidden="true"></span><div class="node gate"><span class="k">CHECK</span><strong>Silver checks</strong><span class="d">typed, de-duplicated, validated, referential integrity</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Gold</strong><span class="d">monthly, regional, product and customer tables</span></div></div>
+      <div class="turn" aria-hidden="true"></div>
+      <div class="flow-row r2"><div class="node auto"><span class="k">STEP</span><strong>DuckDB SQL</strong><span class="d">business queries over Gold Parquet</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Churn model</strong><span class="d">logistic regression vs random forest, 5-fold CV</span></div><span class="arr" aria-hidden="true"></span><div class="node out"><span class="k">OUTPUT</span><strong>Power BI</strong><span class="d">sales trends and churn-risk list</span></div></div>
+      <div class="flow-foot">
+        <ul class="legend"><li><i class="sw auto"></i>Pipeline step</li><li><i class="sw gate"></i>Quality gate</li><li><i class="sw out"></i>Output</li></ul>
+        <ul class="flow-notes"><li>7,583 raw → 7,525 clean transactions</li><li>15 automated pytest tests</li><li>Each step maps to an Azure service</li></ul>
+      </div>
+    </section>
+
+    
+    <section class="panel"><h2>How it works</h2><ol class="steps"><li><b>Generate</b> seeded, repeatable source data for 500 customers and 30 products, with 58 dirty records added on purpose.</li><li><b>Bronze</b> lands the raw files as Parquet, all strings, with <code>_ingested_at</code> and <code>_source_file</code> columns.</li><li><b>Silver</b> types and de-duplicates the data. Each bad row is quarantined with the first rule it breaks, instead of being deleted.</li><li><b>Gold</b> builds monthly, regional, product and customer-feature tables in PySpark.</li><li><b>DuckDB SQL</b> answers the business questions: top products, regions by volume, best month and month-over-month growth.</li><li>A <b>churn model</b> is chosen by cross-validation, scored once on a held-out test set, and exported to Power BI.</li></ol></section>
+    <section class="panel"><h2>Data</h2><p>Synthetic data built for learning: 500 customers, 30 products and 7,583 transactions, generated with a fixed seed so every run is identical. Churned customers buy less and stop part-way through the year, which gives the model a real pattern to find.</p></section>
+    <section class="panel problems"><h2>Problems found and decisions made</h2><h3>Bad rows could disappear silently</h3><p>Silver moves every rejected row to a quarantine folder with its reason (33 rows: bad dates, missing IDs, invalid quantity or price, unknown product). A test proves raw = silver + quarantined + duplicates.</p><h3>The obvious feature would have leaked the answer</h3><p>The churn label comes from when customers stopped buying, so recency features were excluded. With them, ROC-AUC jumps to about 1.0, which looks perfect and is useless.</p><h3>Choosing the model on test data makes the score optimistic</h3><p>Both models are compared with 5-fold cross-validation on training data; the winner is scored once on the test set.</p><h3>Missing a churner costs more than a wasted discount</h3><p>Recall was treated as the key metric: the selected model catches 26 of 31 churners (83.9%).</p></section>
+
+    <div class="two">
+      <section class="panel"><h2>Testing and reliability</h2><ul class="dots"><li>15 pytest tests across unit and data-quality suites</li><li>Spark cleaning logic tested on hand-made bad rows</li><li>Checks on real pipeline output, including row reconciliation</li><li>Restart the pipeline from any step with <code>--from</code></li></ul></section>
+      <section class="panel"><h2>Results</h2><ul class="dots"><li>7,525 clean transactions; 25 duplicates removed, 33 rows quarantined</li><li>Random forest: 0.94 ROC-AUC, 84.8% accuracy, 83.9% recall</li><li>North and South lead regional revenue</li><li>Churn-risk list ready for a Power BI retention view</li></ul></section>
+    </div>
+
+    <section class="panel"><h2>Limits and next steps</h2><ul class="dots"><li>Runs locally; Azure services are learning equivalents, not a deployed cloud setup</li><li>Next: incremental loads, Delta Lake, MLflow tracking, GitHub Actions CI and a real Azure deployment</li></ul></section>
+    <section class="panel"><h2>Stack</h2><ul class="stack"><li>Python</li><li>PySpark</li><li>Parquet</li><li>DuckDB</li><li>SQL</li><li>scikit-learn</li><li>pandas</li><li>joblib</li><li>pytest</li><li>Power BI</li><li>Azure (mapped)</li></ul></section>
+
+    <div class="next">
+      <span class="label">More projects</span>
+      <div class="next-links"><a class="btn btn-outline" href="grubpac-delivery-analytics.html">GrubPac Delivery Analytics <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="ecommerce-sales-intelligence.html">E-commerce Sales Intelligence <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-data-warehouse.html">Retail Data Warehouse &amp; BI <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="leadiq.html">LeadIQ <span class="arrow">&#10230;</span></a></div>
+    </div>
+  </main>
+
+  <footer class="case-footer">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivek-singh-12061999" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:connect.singhvivek@gmail.com">Email</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.panel, .case-actions, .next, .two').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  </script>
+</body>
+</html>

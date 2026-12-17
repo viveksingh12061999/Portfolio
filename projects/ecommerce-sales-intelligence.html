@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-commerce Sales Intelligence | Vivek Singh</title>
+  <meta name="description" content="An end-to-end data engineering and data science project. It takes a year of raw e-commerce transactions, builds an S3 data lake (raw → processed → curated)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case">
+
+  <header class="nav">
+    <nav>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / E-commerce Sales Intelligence</p>
+    <p class="case-tag">Data engineering &amp; analytics</p>
+    <h1>E-commerce Sales Intelligence: from 541,909 raw rows to a Power BI story</h1>
+    <p class="lede">An end-to-end data engineering and data science project. It takes a year of raw e-commerce transactions, builds an S3 data lake (raw → processed → curated), runs SQL analytics with Amazon Athena, forecasts daily revenue with scikit-learn, and feeds a four-page Power BI dashboard.</p>
+
+    <section class="panel facts">
+      <div class="fact-result">
+        <span class="label">Result</span>
+        <p><b>£9.87M</b> of revenue explained: where it comes from, who drives it, and what&#x27;s coming next</p>
+      </div>
+      <div class="fact-grid">
+        <div><span class="label">Built for</span><p>A UK online gift wholesaler with a year of raw exports and no reliable view of revenue, products, customers or demand.</p></div>
+        <div><span class="label">Role</span><p>Sole developer: data pipeline, SQL analysis, forecasting model and dashboard.</p></div>
+        <div><span class="label">When</span><p>Nov 2026</p></div>
+      </div>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-solid" href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">Code on GitHub <span class="arrow">&#8599;</span></a>
+      <a class="btn btn-outline" href="../index.html#projects">All projects <span class="arrow">&#10230;</span></a>
+    </div>
+
+    <section class="panel flow">
+      <h2>How one raw transaction moves through the platform</h2>
+      <p class="loop">&#8634; a cancellation is matched to the purchase it reversed, then both are removed</p>
+      <div class="flow-row r1"><div class="node auto"><span class="k">STEP</span><strong>Ingest</strong><span class="d">UCI Online Retail CSV, data-quality profile, S3 raw/</span></div><span class="arr" aria-hidden="true"></span><div class="node gate"><span class="k">CHECK</span><strong>Clean</strong><span class="d">duplicates, cancellations and non-product lines removed</span></div><span class="arr" aria-hidden="true"></span><div class="node gate"><span class="k">CHECK</span><strong>Validation gate</strong><span class="d">nulls, ≤ 0 values or revenue ≠ qty × price stop the run</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Parquet</strong><span class="d">49 MB CSV → ~4 MB in S3 processed/</span></div></div>
+      <div class="turn" aria-hidden="true"></div>
+      <div class="flow-row r2"><div class="node auto"><span class="k">STEP</span><strong>Curated tables</strong><span class="d">monthly, daily, country, product, RFM, patterns</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Athena SQL</strong><span class="d">6 analysis queries, DuckDB locally</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Forecast</strong><span class="d">next-day revenue, random forest vs baseline</span></div><span class="arr" aria-hidden="true"></span><div class="node out"><span class="k">OUTPUT</span><strong>Power BI</strong><span class="d">4 pages: overview, sales, customers, forecast</span></div></div>
+      <div class="flow-foot">
+        <ul class="legend"><li><i class="sw auto"></i>Pipeline step</li><li><i class="sw gate"></i>Quality gate</li><li><i class="sw out"></i>Output</li></ul>
+        <ul class="flow-notes"><li>541,909 raw → 520,323 clean rows</li><li>23 automated pytest tests</li><li>Private, encrypted S3 bucket, least-privilege IAM</li></ul>
+      </div>
+    </section>
+
+    
+    <section class="panel"><h2>How it works</h2><ol class="steps"><li><b>Ingestion</b> downloads the dataset, profiles data quality and writes the raw CSV to S3 <code>raw/</code>.</li><li><b>Transform</b> applies the cleaning rules, then a validation gate stops the pipeline if anything essential is null, non-positive, duplicated or inconsistent.</li><li>Clean data is stored as <b>Parquet</b> in <code>processed/</code>, so Athena only scans the columns a query needs.</li><li><b>Analytics</b> builds six curated tables: monthly, daily, country, product, customer RFM segments and purchase patterns.</li><li><b>SQL</b> runs on Amazon Athena, with DuckDB as a free local stand-in for the same queries.</li><li>A <b>forecast model</b> predicts next-day revenue, and the curated tables and predictions feed <b>Power BI</b>.</li></ol></section>
+    <section class="panel"><h2>Data</h2><p>The public UCI Online Retail dataset: transactions of a UK online retailer from 1 Dec 2010 to 9 Dec 2011, 8 columns. It is downloaded automatically by the pipeline, so the data itself is not committed. Guest checkouts (about 25% of lines, no customer ID) are kept for revenue totals but excluded from customer analytics.</p></section>
+    <section class="panel problems"><h2>Problems found and decisions made</h2><h3>One cancelled order ranked as the #2 product of the year</h3><p>Dropping only the cancellation lines left an 80,995-unit order (about £168k), cancelled 12 minutes later, in the data. The transform now matches each cancellation to the purchase it reversed (same customer, product and quantity) and removes both.</p><h3>Monthly forecasting had too little history</h3><p>With about 12 complete months, a monthly model would train on roughly 9 rows. The model predicts next-day revenue instead, and daily predictions are summed back to months for the dashboard.</p><h3>Picking the best model by test score would leak information</h3><p>Ridge scored slightly better on the test set, but the random forest was kept because it won on the validation month. The test set is scored once, at the end.</p><h3>Features could accidentally see the future</h3><p>Every lag and rolling feature is computed only from days before the target day, and a unit test checks this.</p></section>
+
+    <div class="two">
+      <section class="panel"><h2>Testing and reliability</h2><ul class="dots"><li>23 pytest tests: each cleaning rule, cancellation matching and the validation gate</li><li>Parquet round trip, feature-leakage checks and finite predictions</li><li>S3 key construction tested with boto3 mocked</li><li>Chronological split: train to Aug 2011, validate Sep, test Oct–Dec</li></ul></section>
+      <section class="panel"><h2>Results</h2><ul class="dots"><li>£9.87M revenue from 19,688 orders across 4,334 registered customers</li><li>Sep–Nov made up 40.9% of Jan–Nov revenue; November (£1.44M) was the peak</li><li>“Champions” (35% of customers) generate 76.5% of revenue</li><li>Forecast cuts MAE by 8.8% versus a same-weekday-last-week baseline</li></ul></section>
+    </div>
+
+    <section class="panel"><h2>Limits and next steps</h2><ul class="dots"><li>One year of history means the model has never seen a full November peak, so it under-forecasts the holiday surge</li><li>Next: add a second year (Online Retail II), AWS Glue and Lambda triggers, and Airflow orchestration</li></ul></section>
+    <section class="panel"><h2>Stack</h2><ul class="stack"><li>Python</li><li>pandas</li><li>Parquet / pyarrow</li><li>AWS S3</li><li>Amazon Athena</li><li>SQL</li><li>DuckDB</li><li>scikit-learn</li><li>Power BI</li><li>pytest</li><li>boto3</li></ul></section>
+
+    <div class="next">
+      <span class="label">More projects</span>
+      <div class="next-links"><a class="btn btn-outline" href="grubpac-delivery-analytics.html">GrubPac Delivery Analytics <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-intelligence-platform.html">Retail Intelligence Platform <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-data-warehouse.html">Retail Data Warehouse &amp; BI <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="leadiq.html">LeadIQ <span class="arrow">&#10230;</span></a></div>
+    </div>
+  </main>
+
+  <footer class="case-footer">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivek-singh-12061999" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:connect.singhvivek@gmail.com">Email</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.panel, .case-actions, .next, .two').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  </script>
+</body>
+</html>

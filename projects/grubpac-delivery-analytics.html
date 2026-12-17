@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrubPac Delivery Analytics | Vivek Singh</title>
+  <meta name="description" content="An end-to-end delivery analytics project for a food delivery business. It generates realistic delivery, driver and customer data, loads it into MySQL with " />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case">
+
+  <header class="nav">
+    <nav>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / GrubPac Delivery Analytics</p>
+    <p class="case-tag">Business analytics &amp; Power BI</p>
+    <h1>GrubPac Delivery Analytics: 10,000 deliveries, three Power BI dashboards</h1>
+    <p class="lede">An end-to-end delivery analytics project for a food delivery business. It generates realistic delivery, driver and customer data, loads it into MySQL with a Python ETL, defines delivery KPIs once, and presents them in executive, operations and customer dashboards in Power BI.</p>
+
+    <section class="panel facts">
+      <div class="fact-result">
+        <span class="label">Result</span>
+        <p><b>40.88%</b> of deliveries arrive within 30 minutes; the average takes 34.92 minutes</p>
+      </div>
+      <div class="fact-grid">
+        <div><span class="label">Built for</span><p>Operations leaders at a food delivery business who need delivery speed, driver performance and customer demand in one view.</p></div>
+        <div><span class="label">Role</span><p>Sole analyst: data generation, Python ETL, MySQL database, SQL KPIs and Power BI dashboards.</p></div>
+        <div><span class="label">When</span><p>Jun 2026</p></div>
+      </div>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-solid" href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">Code on GitHub <span class="arrow">&#8599;</span></a>
+      <a class="btn btn-outline" href="../index.html#projects">All projects <span class="arrow">&#10230;</span></a>
+    </div>
+
+    <section class="panel flow">
+      <h2>How a delivery becomes a KPI</h2>
+      <p class="loop">&#8634; a delivery taking over 30 minutes is flagged as delayed</p>
+      <div class="flow-row r1"><div class="node auto"><span class="k">STEP</span><strong>Generate</strong><span class="d">Faker data: 50 drivers, 1,000 customers, 10,000 deliveries</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Python ETL</strong><span class="d">pandas and SQLAlchemy load the raw files</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>MySQL</strong><span class="d">drivers, customers and deliveries tables</span></div><span class="arr" aria-hidden="true"></span><div class="node gate"><span class="k">CHECK</span><strong>KPI rules</strong><span class="d">delivery minutes, on time ≤ 30 min, temperature range</span></div></div>
+      <div class="turn" aria-hidden="true"></div>
+      <div class="flow-row r2"><div class="node auto"><span class="k">STEP</span><strong>KPI table</strong><span class="d">one set of definitions in MySQL</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>SQL analytics</strong><span class="d">totals, average time, on-time %, rating</span></div><span class="arr" aria-hidden="true"></span><div class="node out"><span class="k">OUTPUT</span><strong>Power BI</strong><span class="d">executive, operations and customer dashboards</span></div></div>
+      <div class="flow-foot">
+        <ul class="legend"><li><i class="sw auto"></i>Pipeline step</li><li><i class="sw gate"></i>KPI rule</li><li><i class="sw out"></i>Output</li></ul>
+        <ul class="flow-notes"><li>10,000 deliveries · 50 drivers · 1,000 customers</li><li>7 cities in Delhi NCR and Uttar Pradesh</li><li>3 Power BI dashboards</li></ul>
+      </div>
+    </section>
+
+    <section class="panel gallery"><h2>Dashboards</h2><div class="gal-grid"><figure><a href="../images/grubpac-executive.png" target="_blank" rel="noopener"><img src="../images/grubpac-executive.png" alt="Executive dashboard: total deliveries, average delivery time, rating, on-time % and daily trend" loading="lazy" /></a><figcaption>Executive dashboard: total deliveries, average delivery time, rating, on-time % and daily trend</figcaption></figure><figure><a href="../images/grubpac-operations.png" target="_blank" rel="noopener"><img src="../images/grubpac-operations.png" alt="Operations dashboard: on-time vs delayed, distance ranges and temperature compliance" loading="lazy" /></a><figcaption>Operations dashboard: on-time vs delayed, distance ranges and temperature compliance</figcaption></figure><figure><a href="../images/grubpac-customer.png" target="_blank" rel="noopener"><img src="../images/grubpac-customer.png" alt="Customer dashboard: orders by city, customer segments and top customers" loading="lazy" /></a><figcaption>Customer dashboard: orders by city, customer segments and top customers</figcaption></figure></div></section>
+    <section class="panel"><h2>How it works</h2><ol class="steps"><li><b>Generate</b> realistic data with Faker: drivers with vehicle types, customers with city and segment, and deliveries with times, distance, temperature, status and rating.</li><li><b>Load</b> the raw CSV files into MySQL with pandas and SQLAlchemy.</li><li><b>Define KPIs</b> in Python: delivery minutes from pickup to drop-off, an on-time flag (30 minutes or less), a delayed flag and a temperature-compliance flag.</li><li>Store the results as a <b>KPI table</b> in MySQL, so every report uses the same definitions.</li><li><b>SQL queries</b> calculate total deliveries, average delivery time, on-time percentage and average rating.</li><li><b>Power BI</b> presents three dashboards with slicers for vehicle type, city and delivery status.</li></ol></section>
+    <section class="panel"><h2>Data</h2><p>Synthetic data generated with Faker: 50 drivers (vans, cars, trucks and bikes), 1,000 customers across 7 cities and four segments (Premium, Corporate, Regular, Occasional), and 10,000 deliveries between March and June 2026, each with pickup and delivery time, distance, food temperature, status and a customer rating.</p></section>
+    <section class="panel problems"><h2>Problems found and decisions made</h2><h3>Delivery status alone didn&#x27;t show speed</h3><p>Delivered, Delayed and Cancelled each covered about a third of orders. Delivery time is calculated from pickup to drop-off, and a clear rule (30 minutes or less) defines on time.</p><h3>Food safety needed its own measure</h3><p>A temperature-compliance flag checks every delivery against a safe range, giving operations a separate KPI: 94.16% compliant.</p><h3>One dashboard for everyone was too crowded</h3><p>The report is split into executive, operations and customer pages, each answering one audience&#x27;s questions, with shared slicers for city, vehicle and status.</p><h3>Numbers must match wherever they appear</h3><p>KPI logic lives in one Python step and is stored in MySQL. SQL and Power BI read the same table, so the 34.92-minute average and 40.88% on-time rate agree everywhere.</p></section>
+
+    <div class="two">
+      <section class="panel"><h2>Testing and reliability</h2><ul class="dots"><li>A data check script confirms the row and column counts of the raw files</li><li>KPI rules defined once and reused by SQL and Power BI</li><li>Headline figures cross-checked between Python, SQL and the dashboard</li></ul></section>
+      <section class="panel"><h2>Results</h2><ul class="dots"><li>10,000 deliveries with a 34.92-minute average delivery time</li><li>40.88% on time and 59.12% delayed, a clear target for operations</li><li>94.16% temperature compliance; average rating 2.99 out of 5</li><li>Noida places the most orders of the 7 cities</li></ul></section>
+    </div>
+
+    <section class="panel"><h2>Limits and next steps</h2><ul class="dots"><li>Some charts total the delivery ID field instead of counting deliveries; switching them to a count measure is the next fix</li><li>Next: predict delayed deliveries with scikit-learn, forecast demand, optimise routes and send automated email reports</li></ul></section>
+    <section class="panel"><h2>Stack</h2><ul class="stack"><li>Python</li><li>pandas</li><li>NumPy</li><li>Faker</li><li>SQLAlchemy</li><li>MySQL</li><li>SQL</li><li>Power BI</li></ul></section>
+
+    <div class="next">
+      <span class="label">More projects</span>
+      <div class="next-links"><a class="btn btn-outline" href="ecommerce-sales-intelligence.html">E-commerce Sales Intelligence <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-intelligence-platform.html">Retail Intelligence Platform <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-data-warehouse.html">Retail Data Warehouse &amp; BI <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="leadiq.html">LeadIQ <span class="arrow">&#10230;</span></a></div>
+    </div>
+  </main>
+
+  <footer class="case-footer">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivek-singh-12061999" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:connect.singhvivek@gmail.com">Email</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.panel, .case-actions, .next, .two').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  </script>
+</body>
+</html>

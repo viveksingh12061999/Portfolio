@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadIQ | Vivek Singh</title>
+  <meta name="description" content="Paste a company&#x27;s LinkedIn URL and LeadIQ researches the company from publicly available, access-permitted sources. It finds the decision-makers, classifie" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body class="case">
+
+  <header class="nav">
+    <nav>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / LeadIQ</p>
+    <p class="case-tag">AI &amp; data extraction</p>
+    <h1>LeadIQ: AI decision-maker research that never invents a fact</h1>
+    <p class="lede">Paste a company&#x27;s LinkedIn URL and LeadIQ researches the company from publicly available, access-permitted sources. It finds the decision-makers, classifies and ranks them, keeps a source for every fact, and exports Excel, CSV and PDF reports. All AI runs locally with Ollama and Qwen3, so it costs nothing to run.</p>
+
+    <section class="panel facts">
+      <div class="fact-result">
+        <span class="label">Result</span>
+        <p><b>0</b> invented people: a name is kept only if it appears in the source text</p>
+      </div>
+      <div class="fact-grid">
+        <div><span class="label">Built for</span><p>Sales and research teams who need to know who makes decisions at a company, with proof for every detail.</p></div>
+        <div><span class="label">Role</span><p>Sole developer: backend, extraction and scoring logic, React frontend and reports.</p></div>
+        <div><span class="label">When</span><p>Dec 2026</p></div>
+      </div>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-solid" href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">Code on GitHub <span class="arrow">&#8599;</span></a>
+      <a class="btn btn-outline" href="../index.html#projects">All projects <span class="arrow">&#10230;</span></a>
+    </div>
+
+    <section class="panel flow">
+      <h2>How one company is researched</h2>
+      <p class="loop">&#8634; LLM output not found in the text is rejected</p>
+      <div class="flow-row r1"><div class="node auto"><span class="k">STEP</span><strong>Identify</strong><span class="d">parse the URL, Wikidata and the official website</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Crawl</strong><span class="d">leadership, team, about and contact pages</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Search</strong><span class="d">news and press releases via self-hosted SearXNG</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Extract</strong><span class="d">rules first, then a local LLM with a JSON schema</span></div></div>
+      <div class="turn" aria-hidden="true"></div>
+      <div class="flow-row r2"><div class="node gate"><span class="k">CHECK</span><strong>Grounding check</strong><span class="d">name and title must appear in the source text</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Verify</strong><span class="d">merge duplicates, count independent sources</span></div><span class="arr" aria-hidden="true"></span><div class="node auto"><span class="k">STEP</span><strong>Rank</strong><span class="d">classify and score influence 0–100</span></div><span class="arr" aria-hidden="true"></span><div class="node out"><span class="k">OUTPUT</span><strong>Reports</strong><span class="d">Excel, CSV and PDF with evidence</span></div></div>
+      <div class="flow-foot">
+        <ul class="legend"><li><i class="sw auto"></i>Pipeline step</li><li><i class="sw gate"></i>Fact check</li><li><i class="sw out"></i>Output</li></ul>
+        <ul class="flow-notes"><li>robots.txt honoured, 2 s per-host delay</li><li>65 backend tests, no network needed</li><li>₹0 running cost</li></ul>
+      </div>
+    </section>
+
+    
+    <section class="panel"><h2>How it works</h2><ol class="steps"><li>The <b>LinkedIn URL</b> is only parsed for the company slug; LinkedIn itself is never fetched.</li><li><b>Identity</b> comes from Wikidata and search, to find the official website.</li><li>The <b>crawler</b> reads leadership, team, about, board and contact pages, honouring robots.txt, a per-host delay and a 7-day cache.</li><li><b>Extraction</b> runs rules first, then a local Qwen3 model with structured JSON output.</li><li>A <b>grounding check</b> discards anything not found in the fetched text; duplicates are merged and each person gets a verification level.</li><li>People are <b>classified and ranked</b>, then shown in the UI and exported with the source of every fact.</li></ol></section>
+    <section class="panel"><h2>Data</h2><p>Only publicly available, access-permitted sources: the company&#x27;s own website, Wikidata, news and press releases, and search-engine results. LinkedIn, social networks, job sites and contact-data brokers are on a hard block-list. Reports carry a DPDP Act 2023 / GDPR notice.</p></section>
+    <section class="panel problems"><h2>Problems found and decisions made</h2><h3>Language models can make up people and titles</h3><p>A person is kept only if their name appears verbatim in the fetched source, and a title only if it appears too. Everything else is counted as “Rejected (ungrounded)”.</p><h3>Contact details are easy to guess and get wrong</h3><p>Emails are kept only if published on the company&#x27;s own domain, and LinkedIn URLs only if that exact URL appeared in a source. Nothing is constructed.</p><h3>Some facts are better supported than others</h3><p>Confidence combines independent sources (company site 0.9, Wikidata 0.8, news 0.65, search 0.5), and badges show Verified, Company site, Corroborated or Single source.</p><h3>Local AI on a CPU is slow</h3><p>Rule-based extraction runs first and needs no AI, and a cap on AI calls per job keeps a run to about 5–20 minutes.</p></section>
+
+    <div class="two">
+      <section class="panel"><h2>Testing and reliability</h2><ul class="dots"><li>65 backend tests: parsing, grounding, robots, pipeline, API and exports</li><li>In-memory SQLite and mocked HTTP, so tests never touch the network</li><li>Frontend component tests with Vitest and Testing Library</li><li>Ruff linting on the backend</li></ul></section>
+      <section class="panel"><h2>Results</h2><ul class="dots"><li>Every person row links to evidence: field, value, source URL, snippet and fetch time</li><li>Influence score = 60% seniority + 20% department + 20% confidence</li><li>One-click Excel, CSV and PDF reports</li><li>Runs fully on a laptop with no paid APIs</li></ul></section>
+    </div>
+
+    <section class="panel"><h2>Limits and next steps</h2><ul class="dots"><li>Coverage depends on what companies publish; many list only top leadership, and LeadIQ won&#x27;t invent the rest</li><li>JavaScript-only websites yield little text, because no headless browser is used</li></ul></section>
+    <section class="panel"><h2>Stack</h2><ul class="stack"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>Ollama</li><li>Qwen3</li><li>SearXNG</li><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>openpyxl</li><li>ReportLab</li><li>Docker</li></ul></section>
+
+    <div class="next">
+      <span class="label">More projects</span>
+      <div class="next-links"><a class="btn btn-outline" href="grubpac-delivery-analytics.html">GrubPac Delivery Analytics <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="ecommerce-sales-intelligence.html">E-commerce Sales Intelligence <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-intelligence-platform.html">Retail Intelligence Platform <span class="arrow">&#10230;</span></a><a class="btn btn-outline" href="retail-data-warehouse.html">Retail Data Warehouse &amp; BI <span class="arrow">&#10230;</span></a></div>
+    </div>
+  </main>
+
+  <footer class="case-footer">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://github.com/viveksingh12061999/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivek-singh-12061999" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:connect.singhvivek@gmail.com">Email</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Vivek Singh. Built with curiosity.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.panel, .case-actions, .next, .two').forEach(el => { el.classList.add('fade'); io.observe(el); });
+  </script>
+</body>
+</html>
